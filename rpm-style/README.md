@@ -7,3 +7,5 @@ All data is randomly generated for a fictional retail chain. No real company, cl
 Sheets: Home (date and thresholds, blue cells are inputs), Data (store targets and actuals), Store (Vs %, change, rank, status, all formulas), Region_Area (SUMIF roll-up and chart), Top_Least (LARGE/SMALL with INDEX/MATCH).
 
 `python3 build.py` regenerates the workbook with new random data.
+
+The sample workbook is not stored in this repository. Run `python3 build.py` to generate `RPM_Style_Performance_Summary_SAMPLE.xlsx`.
