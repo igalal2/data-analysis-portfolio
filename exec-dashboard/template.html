@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Executive Spend & Inventory Dashboard (Sample Data)</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--mut:#94a3b8;--acc:#38bdf8;--ok:#34d399;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #334155}
+h1{font-size:20px;margin:0}small{color:var(--mut)}
+.badge{background:#7c2d12;color:#fed7aa;padding:3px 10px;border-radius:99px;font-size:12px;margin-inline-start:10px}
+button{background:#334155;color:var(--ink);border:0;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+button.on{background:var(--acc);color:#0f172a;font-weight:700}
+nav{display:flex;gap:8px;padding:12px 24px;flex-wrap:wrap}
+main{padding:0 24px 32px}.grid{display:grid;gap:16px}.k4{grid-template-columns:repeat(4,1fr)}.c2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border-radius:12px;padding:16px}.card h3{margin:0 0 10px;font-size:14px;color:var(--mut);font-weight:600}
+.kpi{font-size:28px;font-weight:800;font-family:Consolas,monospace}.pos{color:var(--ok)}.neg{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid #334155;text-align:start}
+th{color:var(--mut)}.tab{display:none}.tab.show{display:block}canvas{max-height:280px}
+.bar{height:8px;border-radius:4px;background:#334155;overflow:hidden}.bar i{display:block;height:100%}
+footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid #334155}
+@media(max-width:800px){.k4,.c2{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><h1><span data-t="title">Executive Spend & Inventory Dashboard</span><span class="badge" data-t="sample">SAMPLE DATA</span></h1><small data-t="sub">Fictional company: Northwind Facilities Co. · FY2026</small></div>
+<div><button id="lang" onclick="toggleLang()">عربي</button></div></header>
+<nav id="nav"></nav>
+<main>
+<section id="t-cockpit" class="tab show"><div class="grid k4" id="kpis"></div><br>
+<div class="grid c2"><div class="card"><h3 data-t="c_month">Monthly spend</h3><canvas id="ch1"></canvas></div><div class="card"><h3 data-t="c_cat">Spend by category</h3><canvas id="ch2"></canvas></div></div><br>
+<div class="grid c2"><div class="card"><h3 data-t="c_match">3-way match compliance</h3><canvas id="ch3"></canvas></div><div class="card"><h3 data-t="c_grni">Goods received not invoiced (aging, k)</h3><canvas id="ch4"></canvas></div></div></section>
+<section id="t-budget" class="tab"><div class="card"><h3 data-t="b_title">Budget vs actual by category</h3><canvas id="ch5"></canvas></div><br><div class="card"><table id="btab"></table></div></section>
+<section id="t-sup" class="tab"><div class="grid c2"><div class="card"><h3 data-t="s_title">Top suppliers (Pareto)</h3><canvas id="ch6"></canvas></div><div class="card"><table id="stab"></table></div></div></section>
+<section id="t-inv" class="tab"><div class="grid k4" id="ikpis"></div><br><div class="card"><input id="q" placeholder="Filter items" oninput="renderInv()" style="width:100%;padding:8px;border-radius:8px;border:0;background:#0f172a;color:#e2e8f0"><br><br><table id="itab"></table></div></section>
+</main>
+<footer data-t="foot">All figures are randomly generated for demonstration. No real company, client or employee data. Built with plain HTML, JavaScript and Chart.js.</footer>
+<script>/*CHART*/</script>
+<script>
+const D=/*DATA*/;
+const T={en:{title:"Executive Spend & Inventory Dashboard",sample:"SAMPLE DATA",sub:"Fictional company: Northwind Facilities Co. · FY2026",c_month:"Monthly spend",c_cat:"Spend by category",c_match:"3-way match compliance",c_grni:"Goods received not invoiced (aging, k)",b_title:"Budget vs actual by category",s_title:"Top suppliers (Pareto)",foot:"All figures are randomly generated for demonstration. No real company, client or employee data. Built with plain HTML, JavaScript and Chart.js.",tabs:["Cockpit","Budget","Suppliers","Inventory"],k:["Annual budget","Actual spend","Budget used","Variance"],cat:"Category",bud:"Budget",act:"Actual",var:"Variance",used:"Used",sup:"Supplier",spend:"Spend",cum:"Cumulative %",ik:["SKUs","Below reorder","Out of stock","Stock value"],sku:"SKU",item:"Item",oh:"On hand",ro:"Reorder pt",st:"Status",low:"Low",out:"Out",okk:"OK"},
+ar:{title:"لوحة المصروفات والمخزون التنفيذية",sample:"بيانات تجريبية",sub:"شركة افتراضية: نورثويند للمرافق · السنة المالية 2026",c_month:"المصروف الشهري",c_cat:"المصروف حسب التصنيف",c_match:"الامتثال للمطابقة الثلاثية",c_grni:"مستلمات غير مفوترة (أعمار، ألف)",b_title:"الميزانية مقابل الفعلي حسب التصنيف",s_title:"أكبر الموردين (باريتو)",foot:"كل الأرقام مولّدة عشوائياً للعرض فقط. لا توجد بيانات حقيقية لأي شركة أو عميل أو موظف. مبنية بـ HTML وJavaScript وChart.js.",tabs:["الرئيسية","الميزانية","الموردون","المخزون"],k:["الميزانية السنوية","المصروف الفعلي","نسبة الاستهلاك","الفارق"],cat:"التصنيف",bud:"الميزانية",act:"الفعلي",var:"الفارق",used:"المستهلك",sup:"المورد",spend:"المصروف",cum:"التراكمي %",ik:["الأصناف","تحت حد الطلب","نفد المخزون","قيمة المخزون"],sku:"الكود",item:"الصنف",oh:"المتاح",ro:"حد الطلب",st:"الحالة",low:"منخفض",out:"نفد",okk:"سليم"}};
+Chart.defaults.animation=false;Chart.defaults.color="#94a3b8";
+let L="en",tab=0,charts=[];const f=n=>Math.round(n).toLocaleString("en-US");
+function toggleLang(){L=L=="en"?"ar":"en";document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";document.getElementById("lang").textContent=L=="en"?"عربي":"English";render()}
+function show(i){tab=i;render()}
+function mk(id,cfg){const c=new Chart(document.getElementById(id),cfg);charts.push(c)}
+function render(){const t=T[L];charts.forEach(c=>c.destroy());charts=[];
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+document.getElementById("nav").innerHTML=t.tabs.map((x,i)=>`<button class="${i==tab?'on':''}" onclick="show(${i})">${x}</button>`).join("");
+["cockpit","budget","sup","inv"].forEach((n,i)=>document.getElementById("t-"+n).classList.toggle("show",i==tab));
+const nm=D.cats.map(c=>c[L=="en"?0:1]);const B=D.budget.reduce((a,b)=>a+b),A=D.actual.reduce((a,b)=>a+b);
+const kp=[f(B),f(A),(A/B*100).toFixed(1)+"%",f(B-A)];
+document.getElementById("kpis").innerHTML=kp.map((v,i)=>`<div class="card"><h3>${t.k[i]}</h3><div class="kpi ${i==3?(B-A>=0?'pos':'neg'):''}">${v}</div></div>`).join("");
+const mt=D.months.map((_,m)=>D.monthly.reduce((s,r)=>s+r[m],0));
+if(tab==0){mk("ch1",{type:"line",data:{labels:D.months,datasets:[{data:mt,borderColor:"#38bdf8",backgroundColor:"#38bdf833",fill:true,tension:.3}]},options:{plugins:{legend:{display:false}}}});
+mk("ch2",{type:"doughnut",data:{labels:nm,datasets:[{data:D.actual}]},options:{plugins:{legend:{position:"right",labels:{color:"#e2e8f0"}}}}});
+mk("ch3",{type:"pie",data:{labels:Object.keys(D.match),datasets:[{data:Object.values(D.match),backgroundColor:["#34d399","#fbbf24","#fb923c","#f87171"]}]},options:{plugins:{legend:{position:"right",labels:{color:"#e2e8f0"}}}}});
+mk("ch4",{type:"bar",data:{labels:D.grni.map(g=>g[0]),datasets:[{data:D.grni.map(g=>g[1]),backgroundColor:["#34d399","#fbbf24","#fb923c","#f87171"]}]},options:{plugins:{legend:{display:false}}}})}
+if(tab==1){mk("ch5",{type:"bar",data:{labels:nm,datasets:[{label:t.bud,data:D.budget,backgroundColor:"#64748b"},{label:t.act,data:D.actual,backgroundColor:"#38bdf8"}]},options:{plugins:{legend:{labels:{color:"#e2e8f0"}}}}});
+document.getElementById("btab").innerHTML=`<tr><th>${t.cat}</th><th>${t.bud}</th><th>${t.act}</th><th>${t.var}</th><th>${t.used}</th></tr>`+nm.map((n,i)=>{const v=D.budget[i]-D.actual[i],p=D.actual[i]/D.budget[i]*100;return `<tr><td>${n}</td><td>${f(D.budget[i])}</td><td>${f(D.actual[i])}</td><td class="${v>=0?'pos':'neg'}">${f(v)}</td><td><div class="bar"><i style="width:${Math.min(p,100)}%;background:${p>100?'#f87171':'#34d399'}"></i></div>${p.toFixed(0)}%</td></tr>`}).join("")}
+if(tab==2){const tot=D.sup.reduce((a,b)=>a+b);let c=0;const cum=D.sup.map(v=>(c+=v)/tot*100);
+mk("ch6",{data:{labels:D.suppliers,datasets:[{type:"bar",data:D.sup,backgroundColor:"#38bdf8",yAxisID:"y"},{type:"line",data:cum,borderColor:"#fbbf24",yAxisID:"y1"}]},options:{plugins:{legend:{display:false}},scales:{y1:{position:"right",max:100,grid:{display:false}}}}});
+c=0;document.getElementById("stab").innerHTML=`<tr><th>${t.sup}</th><th>${t.spend}</th><th>${t.cum}</th></tr>`+D.suppliers.map((s,i)=>`<tr><td>${s}</td><td>${f(D.sup[i])}</td><td>${cum[i].toFixed(0)}%</td></tr>`).join("")}
+if(tab==3){const low=D.stock.filter(s=>s.on_hand>0&&s.on_hand<s.reorder).length,out=D.stock.filter(s=>s.on_hand==0).length,val=D.stock.reduce((a,s)=>a+s.on_hand*s.unit,0);
+document.getElementById("ikpis").innerHTML=[D.stock.length,low,out,f(val)].map((v,i)=>`<div class="card"><h3>${t.ik[i]}</h3><div class="kpi">${v}</div></div>`).join("");renderInv()}}
+function renderInv(){const t=T[L],q=(document.getElementById("q").value||"").toLowerCase();
+document.getElementById("itab").innerHTML=`<tr><th>${t.sku}</th><th>${t.item}</th><th>${t.oh}</th><th>${t.ro}</th><th>${t.st}</th></tr>`+D.stock.filter(s=>(s.item+s.sku).toLowerCase().includes(q)).map(s=>{const st=s.on_hand==0?[t.out,"neg"]:s.on_hand<s.reorder?[t.low,""]:[t.okk,"pos"];return `<tr><td>${s.sku}</td><td>${s.item}</td><td>${s.on_hand}</td><td>${s.reorder}</td><td class="${st[1]}">${st[0]}</td></tr>`}).join("")}
+const h=location.hash.slice(1).split(',');tab=+h[0]||0;if(h[1]=='ar'){toggleLang()}else render();
+</script></body></html>
